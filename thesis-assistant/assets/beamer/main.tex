@@ -1,0 +1,120 @@
+\documentclass[aspectratio=43]{beamer}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T2A]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{CMU Sans Serif}{\setsansfont{CMU Sans Serif}}{%
+    \IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}}{%
+      \IfFontExistsTF{Noto Sans}{\setsansfont{Noto Sans}}{\setsansfont{Arial}}%
+    }%
+  }
+\fi
+\usepackage[russian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+
+\usetheme{Frankfurt}
+\setbeamertemplate{navigation symbols}{}
+\addtobeamertemplate{navigation symbols}{}{%
+    \usebeamerfont{footline}%
+    \usebeamercolor[fg]{footline}%
+    \hspace{1em}%
+    \insertframenumber/\inserttotalframenumber
+}
+
+% Заполните поля и оставьте разделы, нужные для вашей защиты.
+\title{[Утверждённая тема ВКР]}
+\author{Выполнил: [инициалы и фамилия, группа]\and
+        Руководитель: [инициалы и фамилия, должность]}
+\date{}
+\titlegraphic{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node {\includegraphics[height=1.5cm]{omgtu_pmifi.png}};
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{Постановка задач исследования}
+
+\begin{frame}{Введение}
+  \begin{block}{Объект исследования}
+    [Система, процесс или явление, которое исследуется]
+  \end{block}
+  \begin{block}{Предмет исследования}
+    [Свойство, метод или аспект объекта, который рассматривается в работе]
+  \end{block}
+\end{frame}
+
+\begin{frame}{Актуальность исследования}
+  [Проблема и её последствия]
+  \begin{block}{Цель исследования}
+    [Проверяемый результат работы]
+  \end{block}
+\end{frame}
+
+\begin{frame}{Концепция исследования}
+  [Идея решения и границы применимости]
+  \begin{block}{Вклад работы}
+    [Конкретный вклад, подтверждённый материалами ВКР]
+  \end{block}
+\end{frame}
+
+\begin{frame}{Задачи исследования}
+  \begin{enumerate}
+    \item {}[Первая задача из ВКР]
+    \item {}[Следующая задача из ВКР]
+  \end{enumerate}
+\end{frame}
+
+\section{Ход исследования}
+
+\begin{frame}{Существующие подходы}
+  [Сравнение по критериям и существенное ограничение существующих решений]
+\end{frame}
+
+\begin{frame}{Требования к решению}
+  [Ключевые требования и сценарии использования]
+\end{frame}
+
+\begin{frame}{Модель или архитектура решения}
+  [Схема, диаграмма или формула с обозначениями]
+\end{frame}
+
+\begin{frame}{Схема хранения данных}
+  [Сущности и связи, если хранение данных существенно для проекта]
+\end{frame}
+
+\begin{frame}{Методы и инструменты}
+  [Подходы и средства, которые определяют свойства решения]
+\end{frame}
+
+\section{Результаты исследования}
+
+\begin{frame}{Результаты и их проверка}
+  [Сценарий, экран, график или таблица с проверяемым результатом]
+\end{frame}
+
+\begin{frame}{Выводы}
+  \begin{itemize}
+    \item {}[Результат по первой задаче]
+    \item {}[Результат по следующей задаче и ограничение]
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Апробация}
+  [Подтверждённая публикация, доклад или внедрение, если применимо]
+\end{frame}
+
+\begin{frame}
+  \title{Спасибо за внимание!}
+  \titlepage
+\end{frame}
+
+\end{document}
