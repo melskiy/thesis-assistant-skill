@@ -16,48 +16,22 @@
 
 ## Установка
 
-Скопируйте **папку `thesis-assistant/` целиком**, включая `SKILL.md`, `references/` и `assets/`, в один каталог из таблицы. Для отдельной ВКР используйте путь в корне её проекта. Для работы в нескольких проектах выберите личный путь в домашней папке (`~`). После копирования файл должен лежать по схеме `<каталог скиллов>/thesis-assistant/SKILL.md`.
+### Быстрая установка через Skills CLI
 
-| Агентская среда | Каталог проекта | Личный каталог | Как запустить или проверить |
-| --- | --- | --- | --- |
-| **OpenAI Codex** | `.agents/skills/` | `~/.agents/skills/` | В CLI и расширении IDE откройте `/skills` или укажите `$thesis-assistant` в запросе. В ChatGPT Desktop найдите скилл в разделе Skills. [Документация](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) |
-| **Claude Code** | `.claude/skills/` | `~/.claude/skills/` | Введите `/thesis-assistant` и добавьте задачу. [Документация](https://code.claude.com/docs/en/skills) |
-| **Grok Build Agents Window (Cursor)** | `.cursor/skills/` | `~/.cursor/skills/` | В чате агента введите `/` и выберите `thesis-assistant`. [Документация](https://docs.grok.com/build/agents-window/skills) |
-| **Grok Build Terminal UI** | `.grok/skills/` | `~/.grok/skills/` | Запустите агент из папки проекта и попросите применить скилл `thesis-assistant`. [Документация](https://docs.grok.com/build/agents-window/skills#where-each-surface-looks-for-skills) |
-| **Gemini CLI** | `.gemini/skills/` | `~/.gemini/skills/` | Выполните `/skills list` внутри CLI. При необходимости обновите список через `/skills reload`, затем попросите применить `thesis-assistant`. [Документация](https://geminicli.com/docs/cli/skills/) |
-| **GitHub Copilot CLI** | `.github/skills/` | `~/.copilot/skills/` | Выполните `/skills get thesis-assistant`. В уже открытой сессии сначала вызовите `/skills reload`. В запросе можно указать `/thesis-assistant`. [Документация](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
-| **GitHub Copilot в VS Code** | `.github/skills/` | `~/.copilot/skills/` | В чате Copilot введите `/` и выберите `thesis-assistant`. Эти пути относятся к агенту Copilot в VS Code. [Документация](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#skill-locations) |
-| **OpenCode** | `.opencode/skills/` | `~/.config/opencode/skills/` | Напишите «Используй скилл thesis-assistant» в запросе. OpenCode загрузит инструкции через встроенный инструмент `skill`. [Документация](https://opencode.ai/docs/skills/) |
+Выполните команду из папки, где ведёте ВКР. Если установщик предложит список агентов, выберите нужного. Для команды нужен Node.js 22.20 или новее с `npx`. [Документация Skills CLI](https://github.com/vercel-labs/skills#quick-start)
 
-Для нескольких клиентов можно хранить одну копию в `.agents/skills/` или `~/.agents/skills/`, если этот путь поддерживает каждый выбранный клиент. Такой вариант документирован, например, для Codex, Gemini CLI, OpenCode и GitHub Copilot CLI. При обновлении замените установленную папку новой копией целиком.
-
-### Команды копирования
-
-Запускайте из корня этого репозитория. В примерах указан личный каталог Codex. Для другого агента подставьте путь из таблицы в `skill_root` или `$SkillRoot`. Для установки в отдельную ВКР укажите полный путь к каталогу скиллов в её проекте.
-
-**Bash / Zsh**
-
-```bash
-skill_root="$HOME/.agents/skills"
-mkdir -p "$skill_root"
-cp -R ./thesis-assistant "$skill_root/"
-ls "$skill_root/thesis-assistant/SKILL.md"
+```sh
+npx skills@latest add melskiy/thesis-assistant-skill --skill thesis-assistant
 ```
 
-**PowerShell**
+Чтобы сразу выбрать Codex, добавьте `--agent codex`. Для Claude Code используйте `--agent claude-code`. Для личной установки во все проекты добавьте `--global`.
 
-```powershell
-$SkillRoot = Join-Path $HOME '.agents/skills'
-New-Item -ItemType Directory -Path $SkillRoot -Force | Out-Null
-Copy-Item -LiteralPath '.\thesis-assistant' -Destination $SkillRoot -Recurse -Force
-Test-Path (Join-Path $SkillRoot 'thesis-assistant/SKILL.md')
-```
+### Обновление
 
-### Claude.ai и другие веб-чаты
+- **Skills CLI.** В проекте, где установлен скилл, выполните `npx skills@latest update thesis-assistant`. Для личной установки добавьте `--global`. [Документация Skills CLI](https://github.com/vercel-labs/skills)
+- **Ручная установка.** В клонированном репозитории выполните `git pull --ff-only` или скачайте свежий ZIP. Замените установленную папку `thesis-assistant/` новой копией.
 
-В **Claude.ai** с доступом к пользовательским Skills подготовьте ZIP, в корне которого лежит папка `thesis-assistant/`. В копии для импорта сократите YAML-поле `description` до 200 символов, например «Планирование и нормоконтроль ВКР, презентаций к защите, тезисов и научных статей». Загрузите ZIP через Customize → Skills и включите скилл. [Документация Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
-
-В чате с доступом только к вложениям приложите `SKILL.md`, относящиеся к задаче файлы из `references/` и нужные заготовки из `assets/`. Начните запрос словами «Прочитай приложенный SKILL.md и используй приложенные справочники для этой задачи». В агенте с доступом к папкам можно передать всю папку и указать путь к `SKILL.md`.
+Если сессия агента уже открыта, обновите список скиллов или откройте новую сессию.
 
 ## Быстрый старт
 
